@@ -343,9 +343,54 @@
     </div>
   </section>
 
+  <section aria-labelledby="playbook">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">07</span><h2 id="playbook">Playbook Jalak Dewata</h2></div>
+      <p style="color:var(--muted);max-width:44em;margin:0 0 8px">Materi gratis dari postingan X saya. Tempel link postingan yang membawa Anda ke sini, lalu materinya terbuka. Tanpa akun, tanpa deposit.</p>
+      <ol class="principles" style="margin-bottom:26px">
+        <li><span class="num">1</span><div><h3>Temukan postingannya</h3><p>Di X @project_merica, tap Bagikan lalu Salin link.</p></div></li>
+        <li><span class="num">2</span><div><h3>Tempel linknya di sini</h3><p>Link dari x.com dan twitter.com sama-sama bisa.</p></div></li>
+        <li><span class="num">3</span><div><h3>Ambil materinya</h3><p>Panduan, naskah, dan kesimpulan uji saya — gratis.</p></div></li>
+      </ol>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(230,201,138,.35);border-radius:16px;padding:22px">
+        <label for="pb-link" style="display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Link postingan X</label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input id="pb-link" type="url" inputmode="url" placeholder="https://x.com/project_merica/status/…" style="flex:1 1 260px;min-width:0;padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:var(--ink);font-size:1rem">
+          <button id="pb-go" type="button" style="padding:13px 22px;border-radius:10px;border:0;background:#e6c98a;color:#14100a;font-weight:700;font-size:1rem;cursor:pointer">Ambil materi</button>
+        </div>
+        <div id="pb-out" aria-live="polite" style="margin-top:16px"></div>
+      </div>
+      <div class="channels" style="margin-top:26px">
+        <div class="channel"><h3>Drop terbaru</h3><span class="handle">Raycash — pembayaran USDC privat</span><p>Apa itu Raycash, kenapa saldo USDC tidak harus publik, dan cara ikut beta-nya tanpa deposit.</p></div>
+        <div class="channel"><h3>Playbook</h3><span class="handle">Mulai crypto tanpa modal</span><p>Standar saya: jalur gratis dulu, maksimal tiga proyek fokus, dan tanda bahaya deposit.</p></div>
+        <div class="channel"><h3>Tulisan</h3><span class="handle">Raenest — terima dolar tanpa drama bank</span><p>Bedah jujur dari pengalaman saya sendiri, termasuk bagian yang tidak mulus.</p></div>
+      </div>
+    </div>
+  </section>
+<script>
+(function(){
+  var drops={
+    "2133583019575562408":{title:"Raycash — pembayaran USDC privat",body:"Raycash, spin-off Zama di Ethereum, membungkus USDC 1:1 menjadi token rahasia: saldo dan jumlah pembayaran terenkripsi, yield lewat Morpho, sekarang private beta. Standar saya tetap: uji jalur gratisnya, jangan deposit hanya karena poin.",links:[["Tonton postingannya di X","https://x.com/project_merica/status/2133583019575562408"],["Ikuti @project_merica","https://x.com/project_merica"]]}
+  };
+  var umum={title:"Materi Jalak Dewata",body:"Terima kasih sudah mampir dari X. Ini materi gratis saya: mulai dari jalur gratis, fokus maksimal tiga proyek, dan jangan deposit sebelum proyek membuktikan apa pun.",links:[["Baca tulisan saya di Medium","https://medium.com/@jalakdewata3121"],["Ikuti @project_merica","https://x.com/project_merica"]]};
+  var inp=document.getElementById("pb-link"),out=document.getElementById("pb-out");
+  function show(d){
+    var h="<h3 style='margin:0 0 8px'>"+d.title+"</h3><p style='color:var(--muted);margin:0 0 14px'>"+d.body+"</p>";
+    d.links.forEach(function(l){h+="<a href='"+l[1]+"' target='_blank' rel='noopener' style='display:inline-block;margin:0 10px 10px 0;padding:10px 16px;border:1px solid rgba(230,201,138,.6);border-radius:999px;color:#e6c98a;text-decoration:none;font-weight:600'>"+l[0]+" &rarr;</a>";});
+    out.innerHTML=h;
+  }
+  document.getElementById("pb-go").addEventListener("click",function(){
+    var v=(inp.value||"").trim();
+    var m=v.match(/status\/(\d+)/);
+    if(!m){out.innerHTML="<p style='color:var(--muted);margin:0'>Linknya belum kebaca. Di postingan X, tap Bagikan lalu Salin link, tempel di sini.</p>";return;}
+    show(drops[m[1]]||umum);
+  });
+})();
+</script>
+
   <section aria-labelledby="tautan">
     <div class="wrap">
-      <div class="sec-head"><span class="no">07</span><h2 id="tautan">Bergabung dan ikuti perjalanan ini</h2></div>
+      <div class="sec-head"><span class="no">08</span><h2 id="tautan">Bergabung dan ikuti perjalanan ini</h2></div>
       <div class="channels">
         <a class="channel" href="https://x.com/project_merica" target="_blank" rel="noopener">
           <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.89-6.4L6.47 22H3.34l7.24-8.28L2.4 2h6.4l4.42 5.85L18.9 2Zm-1.1 18.13h1.73L7.86 3.77H6L17.8 20.13Z"/></svg></span>
